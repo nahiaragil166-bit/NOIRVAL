@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>NOIRVAL | Descubrí y potenciá tu estilo personal</title>
+  <meta name="description" content="NOIRVAL: maquillaje, ropa, joyería y asesoramiento personal para descubrir y resaltar la mejor versión de vos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --negro: #111111;
+      --marfil: #F7F3EE;
+      --champagne: #D8C7B3;
+      --taupe: #8A735D;
+      --dorado: #C9A86A;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      background: var(--marfil);
+      color: var(--negro);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- Encabezado ---------- */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(17, 17, 17, 0.96);
+      color: var(--marfil);
+      border-bottom: 1px solid rgba(201, 168, 106, 0.25);
+    }
+    .header__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; padding: 0 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .logo {
+      font-family: var(--serif); font-weight: 400;
+      font-size: 1.5rem; letter-spacing: 0.35em;
+    }
+    .logo span { color: var(--dorado); }
+
+    .menu-toggle {
+      background: none; border: 0; color: var(--marfil); cursor: pointer;
+      width: 44px; height: 44px; display: grid; place-items: center;
+    }
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block; width: 24px; height: 1px; background: currentColor;
+      position: relative; transition: transform .3s ease, background .3s ease;
+    }
+    .menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle span::before { top: -7px; }
+    .menu-toggle span::after { top: 7px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav {
+      display: none;
+      position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--negro);
+      border-bottom: 1px solid rgba(201, 168, 106, 0.25);
+    }
+    .nav.is-open { display: block; }
+    .nav ul { list-style: none; padding: 0.5rem 1.25rem 1.25rem; }
+    .nav a {
+      display: block; padding: 0.85rem 0;
+      font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+      border-bottom: 1px solid rgba(247, 243, 238, 0.08);
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--dorado); }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+      min-height: 52px; padding: 0 1.75rem;
+      font-family: var(--sans); font-size: 0.8rem; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border: 1px solid var(--dorado);
+      transition: background .3s ease, color .3s ease;
+    }
+    .btn--gold { background: var(--dorado); color: var(--negro); }
+    .btn--gold:hover, .btn--gold:focus-visible { background: transparent; color: var(--dorado); }
+    .btn--outline { color: var(--negro); border-color: var(--negro); }
+    .btn--outline:hover, .btn--outline:focus-visible { background: var(--negro); color: var(--marfil); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    :focus-visible { outline: 1px solid var(--dorado); outline-offset: 3px; }
+
+    /* ---------- Inicio ---------- */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 64px);
+      display: flex; align-items: flex-end;
+      background: var(--negro); color: var(--marfil);
+      overflow: hidden;
+    }
+    .hero__img { position: absolute; inset: 0; }
+    .hero__img img { opacity: 0.55; }
+    .hero__img::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--negro) 10%, rgba(17,17,17,0.2) 70%);
+    }
+    .hero__content {
+      position: relative; padding: 3rem 1.25rem 3.5rem;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--dorado); margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2.2rem, 9vw, 4.5rem); line-height: 1.1;
+      margin-bottom: 1.25rem; text-wrap: balance;
+    }
+    .hero h1 em { font-style: italic; color: var(--champagne); }
+    .hero p {
+      font-size: 1rem; color: rgba(247, 243, 238, 0.82);
+      max-width: 34rem; margin-bottom: 2rem;
+    }
+    .hero .btn { width: 100%; }
+
+    /* ---------- Secciones generales ---------- */
+    .section { padding: 4.5rem 1.25rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section__head { text-align: center; margin-bottom: 3rem; }
+    .section__title {
+      font-family: var(--serif); font-weight: 300;
+      font-size: clamp(2rem, 7vw, 3rem); line-height: 1.15;
+      text-wrap: balance;
+    }
+    .divider { width: 48px; height: 1px; background: var(--dorado); margin: 1.25rem auto 0; }
+    .section__intro { max-width: 34rem; margin: 1.25rem auto 0; color: var(--taupe); }
+
+    /* ---------- Servicios ---------- */
+    .services { display: grid; gap: 3.5rem; }
+    .service { display: grid; gap: 1.5rem; }
+    .service__img {
+      aspect-ratio: 4 / 5; background: var(--champagne); overflow: hidden;
+    }
+    .service__num {
+      font-family: var(--serif); font-style: italic;
+      color: var(--dorado); font-size: 1.1rem;
+    }
+    .service h3 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: 2rem; line-height: 1.2; margin: 0.25rem 0 0.75rem;
+    }
+    .service p { color: #3a3a3a; margin-bottom: 1rem; }
+    .service__list { list-style: none; margin-bottom: 1.5rem; }
+    .service__list li {
+      padding: 0.6rem 0; border-bottom: 1px solid var(--champagne);
+      font-size: 0.95rem;
+    }
+    .service__list li::before { content: "—"; color: var(--dorado); margin-right: 0.6rem; }
+
+    /* Asesoramiento destacado */
+    .service--featured {
+      background: var(--negro); color: var(--marfil);
+      margin: 0 -1.25rem; padding: 3rem 1.25rem;
+    }
+    .service--featured p { color: rgba(247, 243, 238, 0.8); }
+    .service--featured .service__list li { border-color: rgba(201, 168, 106, 0.3); }
+    .service--featured .btn { width: 100%; }
+
+    /* ---------- Quiénes somos ---------- */
+    .about { background: var(--champagne); }
+    .about__grid { display: grid; gap: 2rem; }
+    .about__img { aspect-ratio: 1 / 1; background: var(--taupe); overflow: hidden; }
+    .about p { margin-bottom: 1rem; color: #2a2a2a; }
+    .about .section__title { text-align: left; margin-bottom: 1.25rem; }
+    .about .divider { margin: 0 0 1.5rem; }
+
+    .values {
+      list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    .values li {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 0.45rem 0.9rem; border: 1px solid var(--taupe); color: var(--negro);
+    }
+
+    .quote {
+      font-family: var(--serif); font-style: italic; font-weight: 300;
+      font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.3;
+      text-align: center; text-wrap: balance;
+      max-width: 44rem; margin: 0 auto;
+    }
+    .quote-section { background: var(--marfil); }
+    .quote::before, .quote::after { color: var(--dorado); }
+    .quote::before { content: "“"; }
+    .quote::after { content: "”"; }
+
+    /* ---------- Pie ---------- */
+    .footer {
+      background: var(--negro); color: var(--marfil);
+      padding: 3.5rem 1.25rem 6rem; text-align: center;
+    }
+    .footer .logo { display: inline-block; margin-bottom: 1rem; }
+    .footer p { color: rgba(247, 243, 238, 0.7); font-size: 0.9rem; }
+    .socials {
+      list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0.5rem 1.5rem; margin: 1.75rem 0;
+    }
+    .socials a {
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.5rem 0; display: inline-block;
+    }
+    .socials a:hover, .socials a:focus-visible { color: var(--dorado); }
+    .footer small { color: rgba(247, 243, 238, 0.45); font-size: 0.75rem; }
+
+    /* ---------- WhatsApp flotante ---------- */
+    .wa-float {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--dorado); color: var(--negro);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(17, 17, 17, 0.3);
+      transition: transform .3s ease;
+    }
+    .wa-float:hover, .wa-float:focus-visible { transform: scale(1.06); }
+    .wa-float svg { width: 26px; height: 26px; }
+
+    /* ---------- Tablet y escritorio ---------- */
+    @media (min-width: 768px) {
+      .menu-toggle { display: none; }
+      .nav {
+        display: block; position: static; background: none; border: 0;
+      }
+      .nav ul { display: flex; gap: 2rem; padding: 0; }
+      .nav a { border: 0; padding: 0.5rem 0; font-size: 0.72rem; }
+
+      .hero__content { padding: 5rem 2rem; }
+      .hero .btn { width: auto; }
+
+      .section { padding: 6.5rem 2rem; }
+
+      .service { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+      .service:nth-child(even) .service__img { order: 2; }
+      .service--featured { margin: 0; padding: 4rem; }
+      .service--featured .btn { width: auto; }
+
+      .about__grid { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 4rem; }
+      .footer { padding-bottom: 3.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="#inicio" class="logo" aria-label="NOIRVAL, volver al inicio">NOIR<span>VAL</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span>
+      </button>
+      <nav class="nav" id="menu" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#maquillaje">Maquillaje</a></li>
+          <li><a href="#ropa">Ropa</a></li>
+          <li><a href="#joyeria">Joyería</a></li>
+          <li><a href="#asesoramiento">Asesoramiento</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__img">
+        <img src="foto1.jpg" alt="">
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow">Moda · Belleza · Estilo personal</p>
+        <h1 id="hero-title">Descubrí y potenciá <em>tu propio estilo</em></h1>
+        <p>Te acompañamos a encontrar los colores, prendas, maquillaje y accesorios que mejor te representan, para que te sientas con más confianza y seguridad.</p>
+        <!-- Reemplazá [COMPLETAR] por tu número con código de país, sin + ni espacios. Ej: 5491112345678 -->
+        <a class="btn btn--gold" href="https://wa.me/[COMPLETAR]?text=Hola%20NOIRVAL%2C%20quiero%20recibir%20asesoramiento" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.03-17.45A11.27 11.27 0 0 0 12.04.75C5.78.75.68 5.84.68 12.1c0 2 .52 3.95 1.52 5.67L.58 23.25l5.6-1.47a11.33 11.33 0 0 0 5.85 1.49c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.32-8.03z"/></svg>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Lo que te ofrecemos</p>
+          <h2 class="section__title" id="servicios-title">Una experiencia pensada para vos</h2>
+          <div class="divider"></div>
+          <p class="section__intro">No se trata solo de comprar un producto: cada elección la hacemos con vos, según tus características y el estilo que querés transmitir.</p>
+        </div>
+
+        <div class="services">
+
+          <article class="service" id="maquillaje">
+            <div class="service__img"><img src="foto2.jpg" alt="Maquillaje NOIRVAL"></div>
+            <div>
+              <span class="service__num">01</span>
+              <h3>Maquillaje</h3>
+              <p>Te ayudamos a elegir el maquillaje que mejor acompaña tu tono de piel y tus rasgos, para resaltar lo que ya te hace especial.</p>
+              <ul class="service__list">
+                <li>Recomendaciones según tu tono de piel</li>
+                <li>Productos de calidad para cada ocasión</li>
+                <li>[COMPLETAR: marcas o productos destacados]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service" id="ropa">
+            <div class="service__img"><img src="foto3.jpg" alt="Ropa NOIRVAL"></div>
+            <div>
+              <span class="service__num">02</span>
+              <h3>Ropa</h3>
+              <p>Prendas elegidas para que encuentres las que mejor combinan con tu imagen y te hacen sentir con comodidad y confianza.</p>
+              <ul class="service__list">
+                <li>Prendas según el estilo que querés transmitir</li>
+                <li>Combinaciones con los colores que te favorecen</li>
+                <li>[COMPLETAR: tipos de prendas o colecciones]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service" id="joyeria">
+            <div class="service__img"><img src="foto4.jpg" alt="Joyería NOIRVAL"></div>
+            <div>
+              <span class="service__num">03</span>
+              <h3>Joyería</h3>
+              <p>Accesorios que completan tu look y suman ese detalle de elegancia que habla de vos.</p>
+              <ul class="service__list">
+                <li>Accesorios que combinan con tu imagen</li>
+                <li>Detalles para cada estilo y ocasión</li>
+                <li>[COMPLETAR: materiales o tipos de piezas]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service service--featured" id="asesoramiento">
+            <div class="service__img"><img src="foto5.jpg" alt="Asesoramiento personal NOIRVAL"></div>
+            <div>
+              <span class="service__num">04</span>
+              <h3>Asesoramiento personal</h3>
+              <p>Nuestro diferencial. Te escuchamos y te acompañamos para que descubras qué te favorece y aprendas a potenciar tu propia imagen.</p>
+              <ul class="service__list">
+                <li>Análisis de los colores que más te favorecen</li>
+                <li>Recomendaciones según tu tipo de rostro</li>
+                <li>Prendas y accesorios acordes a tu estilo</li>
+                <li>Modalidad y valor: [COMPLETAR]</li>
+              </ul>
+              <a class="btn btn--gold" href="https://wa.me/[COMPLETAR]?text=Hola%20NOIRVAL%2C%20quiero%20reservar%20un%20asesoramiento" target="_blank" rel="noopener noreferrer">Quiero mi asesoramiento</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section class="section about" id="quienes-somos" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__img"><img src="foto6.jpg" alt="El equipo de NOIRVAL"></div>
+        <div>
+          <p class="eyebrow" style="color: var(--taupe);">Quiénes somos</p>
+          <h2 class="section__title" id="about-title">Hola, somos NOIRVAL</h2>
+          <div class="divider"></div>
+          <p>Nacimos para ayudarte a descubrir y potenciar tu estilo personal. Además de maquillaje, accesorios, perfumes y moda, te brindamos asesoramiento personalizado para que encuentres aquello que mejor resalta tus características.</p>
+          <p>Queremos ser un espacio donde cada persona se sienta comprendida, acompañada e inspirada, y que cada compra sea una experiencia en la que ganes más confianza en vos.</p>
+          <p>[COMPLETAR: quién está detrás de la marca, desde cuándo y dónde están]</p>
+          <ul class="values" aria-label="Nuestros valores">
+            <li>Autenticidad</li>
+            <li>Confianza</li>
+            <li>Elegancia</li>
+            <li>Creatividad</li>
+            <li>Cercanía</li>
+            <li>Calidad</li>
+          </ul>
+          <a class="btn btn--outline" href="https://wa.me/[COMPLETAR]" target="_blank" rel="noopener noreferrer">Hablemos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section" aria-label="Nuestra filosofía">
+      <blockquote class="quote">No buscamos cambiar a las personas, sino ayudarlas a descubrir y resaltar la mejor versión de sí mismas.</blockquote>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="logo">NOIR<span>VAL</span></span>
+    <p>Moda, belleza y asesoramiento personal.</p>
+    <ul class="socials" aria-label="Redes sociales">
+      <li><a href="[COMPLETAR: link de Instagram]" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="[COMPLETAR: link de TikTok]" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      <li><a href="[COMPLETAR: link de Pinterest]" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+      <li><a href="https://wa.me/[COMPLETAR]" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+    </ul>
+    <p>Ubicación / horarios: [COMPLETAR]</p>
+    <br>
+    <small>&copy; <span id="year"></span> NOIRVAL</small>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/[COMPLETAR]" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42zm8.03-17.45A11.27 11.27 0 0 0 12.04.75C5.78.75.68 5.84.68 12.1c0 2 .52 3.95 1.52 5.67L.58 23.25l5.6-1.47a11.33 11.33 0 0 0 5.85 1.49c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.88-3.32-8.03z"/></svg>
+  </a>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+      menu.classList.toggle('is-open', !open);
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      menu.classList.remove('is-open');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
